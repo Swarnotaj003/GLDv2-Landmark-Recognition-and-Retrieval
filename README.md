@@ -47,6 +47,26 @@ Model | Top-1 | Top-5 | Top-10 | mAP@100 | P@100
 
 It also saves per-image prediction results, ranked retrieval results, a summary CSV/JSON, and a visualization for one reproducibly random query image under `inference_results/<model>/`.
 
+## Landmark retrieval web application
+
+A standalone FastAPI web application serves the DELG-variant checkpoint for image
+recognition and retrieval. It lists selectable images from the `test` split,
+indexes `train` as the retrieval gallery, and returns top-k predictions and
+per-image metrics for the selected test image. This implementation lives under
+[webapp/](webapp/) and does not modify the inference notebook.
+
+From the repository root, install and start it with:
+
+```powershell
+python -m pip install -r .\requirements-backend.txt
+python -m uvicorn webapp.backend.main:app --host 127.0.0.1 --port 8000
+```
+
+The first run computes and caches gallery embeddings. API usage, configuration,
+and test instructions are in [webapp/README.md](webapp/README.md); interactive
+API docs are available at `http://127.0.0.1:8000/docs`. The browser UI is served
+at `http://127.0.0.1:8000/`.
+
 ## Training
 
 The `train_<model>.ipynb` notebooks are included for reproducibility. They first train the classification head and then fine-tune the final backbone stage. Training outputs are written under `trained_outputs/<model>/` when the notebook is run.

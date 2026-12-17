@@ -23,6 +23,7 @@ ENV/
 trained_outputs/
 training_outputs/
 weights_cache/
+.cache/
 wandb/
 runs/
 checkpoints/
