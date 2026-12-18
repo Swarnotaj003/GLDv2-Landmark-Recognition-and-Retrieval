@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1110" />
+    <meta
+      name="description"
+      content="Preview a test image and search for visually similar landmarks."
+    />
+    <title>GLDv2 Landmark Recognition &amp; Retrieval</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">GLDv2 <span>Landmark Recognition &amp; Retrieval</span></a>
+      <div class="service-state">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="service-status" role="status">Connecting…</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Course Project: AI61201 Visual Computing with AI/ML</p>
+        <h1>Discover the world, one landmark at a time.</h1>
+        <p>Enter a test image ID to preview it, then uncover visually similar landmarks.</p>
+      </section>
+
+      <section class="search-panel" aria-label="Landmark image search">
+        <form id="query-image-form">
+          <div class="query-controls">
+            <div class="field image-id-field">
+              <label for="test-image-id">Test image ID</label>
+              <input
+                id="test-image-id"
+                name="test-image-id"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="e.g. 42"
+                required
+                disabled
+              />
+            </div>
+            <button class="button button-secondary" id="preview-button" type="submit" disabled>
+              Preview
+            </button>
+            <div class="field top-k-field">
+              <label for="top-k">Top K (1–10)</label>
+              <input
+                id="top-k"
+                name="top-k"
+                type="number"
+                min="1"
+                max="10"
+                step="1"
+                value="5"
+                required
+              />
+            </div>
+            <button class="button button-primary" id="search-button" type="button" disabled>
+              Search
+            </button>
+          </div>
+        </form>
+
+        <div class="query-preview" id="query-preview-panel" hidden>
+          <img id="query-preview" alt="Selected test query image" />
+          <div class="query-caption">
+            <span class="caption-label">SELECTED TEST IMAGE</span>
+            <strong id="query-label"></strong>
+          </div>
+        </div>
+        <p class="hint" id="dataset-hint">Loading test image range…</p>
+        <p class="message" id="page-message" role="alert" hidden></p>
+      </section>
+
+      <section class="results" id="results-section" hidden aria-live="polite">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">SEARCH RESULTS</p>
+            <h2 id="results-title">Search results</h2>
+          </div>
+          <div class="accuracy-group">
+            <div class="accuracy">
+              <span>CLASSIFIER TOP-K</span>
+              <strong id="top-k-accuracy">—</strong>
+            </div>
+            <div class="accuracy">
+              <span>RETRIEVAL PRECISION@K</span>
+              <strong id="retrieval-precision">—</strong>
+            </div>
+          </div>
+        </div>
+        <p class="results-context" id="results-context"></p>
+        <div class="result-grid" id="result-grid"></div>
+        <p class="score-note">Match score is cosine similarity, not a probability.</p>
+      </section>
+    </main>
+
+    <footer class="stats-footer">
+      <div class="footer-heading">
+        <span class="eyebrow">MODEL &amp; DATASET STATS</span>
+        <span>Project statistics</span>
+      </div>
+      <div class="footer-stats">
+        <div class="footer-stat">
+          <span>MODEL PARAMETERS</span>
+          <strong id="parameter-count">—</strong>
+        </div>
+        <div class="footer-stat">
+          <span>TRAINING / GALLERY IMAGES</span>
+          <strong id="gallery-count">—</strong>
+        </div>
+        <div class="footer-stat">
+          <span>TEST IMAGES</span>
+          <strong id="test-count">—</strong>
+        </div>
+        <div class="footer-stat">
+          <span>LANDMARK CLASSES</span>
+          <strong id="landmark-class-count">—</strong>
+        </div>
+      </div>
+      <p class="footer-note">Training images are used as the retrieval gallery.</p>
+      <div class="model-metrics-section">
+        <div class="footer-heading">
+          <div>
+            <span class="eyebrow">EVALUATION METRICS</span>
+            <p class="evaluation-model">Our DELG variant</p>
+          </div>
+          <span>GLDv2 evaluation</span>
+        </div>
+        <div class="metric-footer-grid">
+          <div class="footer-stat"><span>TOP-1</span><strong>39.54%</strong></div>
+          <div class="footer-stat"><span>TOP-5</span><strong>60.37%</strong></div>
+          <div class="footer-stat"><span>TOP-10</span><strong>70.10%</strong></div>
+          <div class="footer-stat"><span>mAP@100</span><strong>30.85%</strong></div>
+          <div class="footer-stat"><span>P@100</span><strong>26.99%</strong></div>
+        </div>
+      </div>
+      <div class="built-by-section">
+        <span class="eyebrow">BUILT BY</span>
+        <div class="builder-links">
+          <a href="https://github.com/newsun1729" target="_blank" rel="noreferrer">Naveensurya</a>
+          <a href="https://github.com/Swarnotaj003" target="_blank" rel="noreferrer">Swarnotaj</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
